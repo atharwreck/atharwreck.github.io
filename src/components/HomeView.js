@@ -5,8 +5,8 @@ import{jsx as _jsx,jsxs as _jsxs}from"react/jsx-runtime";import{useEffect,useSta
  * The endless row is a very wide track, LAPS laps long, that starts in the middle lap. There is one copy of each
  * card, and it always sits in the lap nearest to the screen, so there is no seam. Card positions live in CSS
  * variables on the html element, so they survive React re-rendering the cards.
- */const COUNT=12;const LAPS=60;const GAP=16;const START=COUNT*LAPS/2;const DESKTOP="(min-width: 1000px)";const WORK='[data-framer-name="Work"]';const GRID=WORK+' > [data-framer-name="Project Grid"]';const ARROWS=WORK+' > [data-framer-name="Home Arrows"]';const STORE="home-view";const MOVE="home-row-move";// Kept while the visitor opens a project and comes back.
-let savedPos=START;try{const p=Number(sessionStorage.getItem("home-row-pos"));if(p>0)savedPos=p;}catch{}
+ */const COUNT=12;const LAPS=60;const GAP=16;const START=COUNT*LAPS/2;const DESKTOP="(min-width: 1000px)";const WORK='[data-framer-name="Work"]';const GRID=WORK+' > [data-framer-name="Project Grid"]';const ARROWS=WORK+' > [data-framer-name="Home Arrows"]';const STORE="home-view";const MOVE="home-row-move";// Kept only for the browser's Back and Forward. A refresh or a link to the home page starts at the first project.
+let savedPos=START;try{if(performance.getEntriesByType("navigation")[0]?.type!=="back_forward")sessionStorage.removeItem("home-row-pos");const p=Number(sessionStorage.getItem("home-row-pos"));if(p>0)savedPos=p;}catch{}
 window.addEventListener("pagehide",()=>{try{sessionStorage.setItem("home-row-pos",String(START+((savedPos-START)%COUNT)));}catch{}});
 const on=selector=>'html:not([data-home-view="grid"]) '+selector;// The whole page frame around the bar, the home content and the footer.
 const PAGE=on("div:has(> footer):has("+GRID+")");const css=`
