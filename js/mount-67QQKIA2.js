@@ -1,0 +1,1 @@
+import{a as R}from"./chunk-MKXZV3PI.js";import{b as u,c as n,d as E}from"./chunk-KZYUGTFA.js";var a=u(o=>{"use strict";var i=R();o.createRoot=i.createRoot,o.hydrateRoot=i.hydrateRoot;var l});var c=n(E(),1),s=n(a(),1),_=(t,e,r)=>(0,s.createRoot)(t).render((0,c.createElement)(e,r));export{_ as mount};
