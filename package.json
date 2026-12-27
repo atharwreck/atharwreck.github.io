@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pin": "node pin-assets.mjs",
     "build": "esbuild src/site.js --bundle --splitting --format=esm --minify --outdir=js --loader:.js=jsx --define:process.env.NODE_ENV='\"production\"'"
   },
   "dependencies": {
